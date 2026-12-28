@@ -3,6 +3,13 @@
     "runtime": "org.gnome.Platform",
     "runtime-version": "51",
     "sdk": "org.gnome.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.node26",
+        "org.freedesktop.Sdk.Extension.typescript"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/node26/bin:/usr/lib/sdk/typescript/bin"
+    },
     "command": "forge-sparks",
     "finish-args": [
         "--share=ipc",
@@ -16,12 +23,14 @@
             "name": "forge-sparks",
             "buildsystem": "meson",
             "builddir": true,
+            "config-opts": ["-Dcachedir=/run/build/forge-sparks/flatpak-node/npm-cache"],
             "sources": [
+                "generated-sources.json",
                 {
                     "type": "git",
                     "url": "https://github.com/rafaelmardojai/forge-sparks.git",
-                    "tag": "1.0.1",
-                    "commit": "4b4f8a3ded731215d0fc5d76d283f41fef76aad3"
+                    "tag": "1.1.0",
+                    "commit": "6e37dc85b72691089f0539bfd28c2261cb2b0746"
                 }
             ]
         }
